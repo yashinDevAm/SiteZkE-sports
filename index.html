@@ -1,0 +1,2233 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+  <meta name="description" content="ZK E-SPORTS - Guilda competitiva de Free Fire com 23 membros. Fundada em 24.01.2026. Fundador: Pedro/Revoada." />
+  <meta property="og:title" content="ZK E-SPORTS • Free Fire" />
+  <meta property="og:description" content="Guilda competitiva de Free Fire com 23 membros ativos" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://via.placeholder.com/1200x630/000000/00FF88?text=ZK+E-SPORTS" />
+  <title>ZK E-SPORTS • Free Fire</title>
+  
+  <!-- Fontes e ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  
+  <style>
+    /* =======================================================
+       ZK E-SPORTS — DESIGN PREMIUM
+       • Preto e branco com verde neon #00FF88
+       • 23 membros • Fundada em 24.01.2026
+       • Fundador: Pedro/Revoada
+    ======================================================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #00FF88;
+      --primary-dark: #00CC66;
+      --primary-light: #88FFBB;
+      --background: #03030A;
+      --surface: rgba(10, 10, 18, 0.85);
+      --surface-card: rgba(18, 18, 26, 0.7);
+      --surface-hover: rgba(32, 32, 40, 0.85);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.18);
+      --text: #FFFFFF;
+      --text-secondary: rgba(255, 255, 255, 0.88);
+      --text-tertiary: rgba(255, 255, 255, 0.75);
+      --radius-card: 40px;
+      --radius-btn: 60px;
+      --radius-section: 48px;
+      --shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.8);
+      --shadow-hover: 0 30px 60px -15px rgba(0, 0, 0, 0.9);
+      --shadow-green: 0 0 30px rgba(0, 255, 136, 0.2);
+      --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      --gradient-text: linear-gradient(135deg, #FFFFFF, #00FF88, #00CC66);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* =======================================================
+       FUNDO ESTÁVEL COM EFEITOS
+    ======================================================= */
+    .rotating-texts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: 0.4;
+    }
+
+    .rotating-text {
+      position: absolute;
+      font-size: clamp(100px, 15vw, 200px);
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.012);
+      text-transform: uppercase;
+      white-space: nowrap;
+      letter-spacing: 12px;
+      animation: rotateText 120s linear infinite;
+      text-shadow: 0 0 20px rgba(255,255,255,0.01);
+      user-select: none;
+      transform-origin: center center;
+    }
+
+    .rotating-text:nth-child(1) { top: 5%; left: -10%; font-size: 180px; animation: rotateText 150s linear infinite reverse; }
+    .rotating-text:nth-child(2) { bottom: 10%; right: -5%; font-size: 200px; animation: rotateText 140s linear infinite; }
+    .rotating-text:nth-child(3) { top: 30%; right: 15%; font-size: 160px; animation: rotateText 160s linear infinite reverse; }
+    .rotating-text:nth-child(4) { bottom: 25%; left: 5%; font-size: 190px; animation: rotateText 130s linear infinite; }
+    .rotating-text:nth-child(5) { top: 60%; left: 20%; font-size: 170px; animation: rotateText 145s linear infinite reverse; }
+    .rotating-text:nth-child(6) { top: 15%; right: 25%; font-size: 150px; animation: rotateText 155s linear infinite; }
+    .rotating-text:nth-child(7) { bottom: 40%; right: 35%; font-size: 140px; animation: rotateText 165s linear infinite reverse; }
+    .rotating-text:nth-child(8) { top: 45%; left: 35%; font-size: 130px; animation: rotateText 135s linear infinite; }
+    .rotating-text:nth-child(9) { top: 70%; right: 45%; font-size: 120px; animation: rotateText 170s linear infinite; }
+    .rotating-text:nth-child(10) { bottom: 15%; left: 45%; font-size: 150px; animation: rotateText 125s linear infinite reverse; }
+
+    @keyframes rotateText {
+      0% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(360deg) scale(1.05); }
+    }
+
+    .particles-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.25;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+      opacity: 0;
+      animation: floatParticle 80s infinite linear;
+      filter: blur(1px);
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) scale(0.2); opacity: 0; }
+      10% { opacity: 0.1; }
+      90% { opacity: 0.1; }
+      100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+    }
+
+    .connecting-lines {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.15;
+    }
+
+    .line {
+      position: absolute;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+      height: 1px;
+      opacity: 0.1;
+      animation: lineFlow 90s infinite linear;
+    }
+
+    @keyframes lineFlow {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100vw); }
+    }
+
+    .light-waves {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.1;
+    }
+
+    .wave {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.01) 0%, transparent 70%);
+      animation: waveMove 120s infinite linear;
+    }
+
+    .wave:nth-child(1) { top: -50%; left: -50%; animation: waveMove 150s infinite reverse; }
+    .wave:nth-child(2) { bottom: -50%; right: -50%; animation: waveMove 180s infinite; }
+
+    @keyframes waveMove {
+      0% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(30deg) scale(1.1); }
+    }
+
+    /* =======================================================
+       NAVBAR SUPERIOR
+    ======================================================= */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(8, 8, 16, 0.8);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 16px 32px;
+      transition: var(--transition);
+    }
+
+    .navbar.scrolled {
+      background: rgba(4, 4, 12, 0.95);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 32px;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .logo i {
+      font-size: 28px;
+      color: var(--primary);
+      filter: drop-shadow(0 0 10px rgba(0, 255, 136, 0.3));
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-link {
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text-tertiary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-link.active {
+      color: var(--primary);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .menu-toggle {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: white;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 20px;
+      transition: var(--transition);
+      margin-left: 10px;
+    }
+
+    .menu-toggle:hover {
+      background: rgba(255,255,255,0.15);
+      transform: scale(1.05);
+      color: var(--primary);
+    }
+
+    /* =======================================================
+       MENU LATERAL FLUTUANTE
+    ======================================================= */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -320px;
+      width: 300px;
+      height: 100vh;
+      background: rgba(10, 10, 18, 0.95);
+      backdrop-filter: blur(40px);
+      -webkit-backdrop-filter: blur(40px);
+      border-left: 1px solid rgba(255, 255, 255, 0.04);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      padding: 28px 0;
+      transition: right 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      overflow-y: auto;
+      box-shadow: -5px 0 50px -10px rgba(0,0,0,0.7);
+    }
+
+    .sidebar.open {
+      right: 0;
+    }
+
+    .sidebar-header {
+      padding: 0 24px 24px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 24px;
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 22px;
+      font-weight: 800;
+      color: white;
+      text-decoration: none;
+    }
+
+    .sidebar-logo i {
+      font-size: 28px;
+      color: var(--primary);
+    }
+
+    .sidebar-search {
+      margin: 0 20px 24px 20px;
+      position: relative;
+    }
+
+    .sidebar-search input {
+      width: 100%;
+      padding: 14px 16px 14px 44px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 40px;
+      color: white;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .sidebar-search input::placeholder {
+      color: rgba(255,255,255,0.4);
+    }
+
+    .sidebar-search i {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    .sidebar-nav {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 0 16px;
+    }
+
+    .sidebar-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: 20px;
+      color: var(--text-tertiary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      font-size: 16px;
+    }
+
+    .sidebar-item i {
+      width: 24px;
+      font-size: 20px;
+      text-align: center;
+    }
+
+    .sidebar-item:hover {
+      background: rgba(255,255,255,0.08);
+      color: var(--primary);
+      transform: translateX(-5px);
+    }
+
+    .sidebar-item.active {
+      background: rgba(255,255,255,0.12);
+      color: var(--primary);
+      border-right: 3px solid var(--primary);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 24px 20px 16px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .sidebar-footer-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      color: var(--text-tertiary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      font-size: 15px;
+    }
+
+    .sidebar-footer-item:hover {
+      background: rgba(255,255,255,0.08);
+      color: var(--primary);
+    }
+
+    .sidebar-footer-item i {
+      width: 24px;
+      font-size: 18px;
+    }
+
+    .sidebar-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(5px);
+      z-index: 1500;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .sidebar-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* =======================================================
+       WHATSAPP FLOATING BUTTON
+    ======================================================= */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 40px;
+      left: 40px;
+      width: 64px;
+      height: 64px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 32px;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+      z-index: 1002;
+      transition: var(--transition);
+      animation: whatsappPulse 2s infinite;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.15);
+      box-shadow: 0 15px 40px rgba(37, 211, 102, 0.5);
+    }
+
+    @keyframes whatsappPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* =======================================================
+       CONTEÚDO PRINCIPAL
+    ======================================================= */
+    .main-content {
+      position: relative;
+      z-index: 10;
+      padding-top: 80px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .section {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    /* ===== ANIMAÇÕES DE SCROLL ===== */
+    .reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-up {
+      opacity: 0;
+      transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .reveal-left.active { opacity: 1; transform: translateX(0); }
+    .reveal-right.active { opacity: 1; transform: translateX(0); }
+    .reveal-scale.active { opacity: 1; transform: scale(1); }
+    .reveal-up.active { opacity: 1; transform: translateY(0); }
+
+    .reveal { transform: translateY(30px); }
+    .reveal-left { transform: translateX(-30px); }
+    .reveal-right { transform: translateX(30px); }
+    .reveal-scale { transform: scale(0.95); }
+    .reveal-up { transform: translateY(40px); }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 40px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: 96px;
+      font-weight: 900;
+      margin-bottom: 20px;
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1;
+      letter-spacing: -2px;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      animation: titleFloat 7s infinite ease-in-out;
+    }
+
+    @keyframes titleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .hero-subtitle {
+      font-size: 20px;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 36px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+      padding: 24px 28px;
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(12px);
+      border-radius: 60px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 42px;
+    }
+
+    .badge {
+      background: rgba(10, 10, 20, 0.5);
+      backdrop-filter: blur(12px);
+      padding: 10px 26px;
+      border-radius: 60px;
+      border: 1px solid rgba(255,255,255,0.08);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      animation: gentleFloat 6s infinite ease-in-out;
+    }
+
+    .badge i {
+      color: var(--primary);
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .foundation-timer {
+      background: rgba(10, 10, 20, 0.3);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 60px;
+      padding: 20px 36px;
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .timer-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .timer-number {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .timer-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.7);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .timer-separator {
+      font-size: 32px;
+      color: var(--primary);
+      font-weight: 300;
+    }
+
+    .modalidades-preview {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 50px;
+    }
+
+    .preview-item {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 40px;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .preview-item:hover {
+      background: rgba(255,255,255,0.08);
+      transform: translateY(-3px);
+    }
+
+    .preview-item i {
+      font-size: 20px;
+      color: var(--primary);
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 70px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 18px 40px;
+      font-size: 17px;
+      font-weight: 700;
+      border-radius: 60px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: white;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #1A1A26, #0A0A14);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, #222230, #12121C);
+      border-color: var(--primary-light);
+      box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(15px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-3px);
+      border-color: var(--primary);
+    }
+
+    /* ===== STATS ===== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .stat-card {
+      background: rgba(16, 16, 28, 0.6);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 32px;
+      padding: 32px 20px;
+      text-align: center;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+      background: rgba(28, 28, 44, 0.8);
+    }
+
+    .stat-number {
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .stat-label {
+      color: rgba(255,255,255,0.85);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    /* ===== SECTION HEADERS ===== */
+    .section-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-title {
+      font-size: 52px;
+      font-weight: 800;
+      margin-bottom: 20px;
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -1px;
+    }
+
+    .section-subtitle {
+      font-size: 19px;
+      color: rgba(255,255,255,0.85);
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 20px 28px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 48px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* ===== CARDS MANIFESTO ===== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .card {
+      background: rgba(18, 18, 32, 0.7);
+      backdrop-filter: blur(25px);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 44px;
+      padding: 44px 32px;
+      text-align: center;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      background: rgba(32, 32, 52, 0.85);
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    .card-icon {
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 28px;
+      font-size: 38px;
+      color: var(--primary);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-icon {
+      transform: scale(1.08) rotate(3deg);
+    }
+
+    .card-title {
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .card-text {
+      color: rgba(255,255,255,0.8);
+      line-height: 1.7;
+      font-size: 16px;
+      flex: 1;
+    }
+
+    /* ===== FUNDADOR ===== */
+    .founder-single {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .founder-card {
+      background: rgba(20, 20, 36, 0.75);
+      backdrop-filter: blur(30px);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 56px;
+      padding: 52px 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .founder-card:hover {
+      transform: translateY(-10px);
+      background: rgba(40, 40, 64, 0.9);
+      border-color: rgba(255,255,255,0.2);
+    }
+
+    .founder-avatar {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      margin: 0 auto 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      color: var(--primary);
+      border: 2px solid rgba(255,255,255,0.12);
+      transition: transform 0.3s ease;
+    }
+
+    .founder-card:hover .founder-avatar {
+      transform: scale(1.08) rotate(3deg);
+    }
+
+    .founder-name {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      transition: transform 0.3s ease;
+    }
+
+    .founder-card:hover .founder-name {
+      transform: scale(1.05);
+    }
+
+    .founder-role {
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 600;
+      padding: 8px 24px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 60px;
+      display: inline-block;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .founder-desc {
+      color: rgba(255,255,255,0.9);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 350px;
+      margin: 0 auto;
+    }
+
+    .contact-phone {
+      margin-top: 20px;
+      font-size: 18px;
+      color: var(--primary);
+      background: rgba(255,255,255,0.06);
+      padding: 12px 28px;
+      border-radius: 60px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .founder-contact {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+
+    .founder-contact a {
+      color: white;
+      font-size: 24px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .founder-contact a:hover {
+      transform: scale(1.1);
+      background: rgba(255,255,255,0.15);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* ===== REDES SOCIAIS DA GUILDA ===== */
+    .guild-social {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin: 40px 0 20px;
+      flex-wrap: wrap;
+    }
+
+    .guild-social a {
+      color: white;
+      font-size: 28px;
+      width: 64px;
+      height: 64px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .guild-social a:hover {
+      transform: scale(1.15);
+      background: rgba(255,255,255,0.15);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .guild-social a:nth-child(1):hover { background: #E1306C; }
+    .guild-social a:nth-child(2):hover { background: #25D366; }
+    .guild-social a:nth-child(3):hover { background: #5865F2; }
+
+    /* ===== MODALIDADES ===== */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .mode-card {
+      background: rgba(18, 18, 32, 0.7);
+      backdrop-filter: blur(25px);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 44px;
+      padding: 42px 28px;
+      text-align: center;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .mode-card:hover {
+      transform: translateY(-8px);
+      background: rgba(32, 32, 52, 0.85);
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    .mode-icon {
+      width: 90px;
+      height: 90px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 42px;
+      color: var(--primary);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .mode-card:hover .mode-icon {
+      transform: scale(1.08) rotate(3deg);
+    }
+
+    .mode-card h4 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .mode-card p {
+      color: rgba(255,255,255,0.8);
+      line-height: 1.6;
+      font-size: 15px;
+      flex: 1;
+    }
+
+    .info-banner {
+      text-align: center;
+      margin-top: 50px;
+      padding: 18px 28px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 60px;
+      border: 1px solid rgba(255,255,255,0.06);
+      display: inline-block;
+      width: auto;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ===== DEPOIMENTOS ===== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .testimonial-card {
+      background: rgba(18, 18, 34, 0.7);
+      backdrop-filter: blur(25px);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 44px;
+      padding: 40px 32px;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-8px);
+      background: rgba(32, 32, 52, 0.85);
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    .testimonial-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 32px;
+      color: var(--primary);
+      border: 2px solid rgba(255,255,255,0.1);
+    }
+
+    .testimonial-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .testimonial-role {
+      color: var(--primary);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .testimonial-text {
+      color: rgba(255,255,255,0.9);
+      font-style: italic;
+      line-height: 1.7;
+    }
+
+    .testimonial-text i {
+      color: var(--primary);
+      margin: 0 4px;
+    }
+
+    /* ===== BENEFÍCIOS ===== */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 800px;
+      margin: 40px auto 0;
+    }
+
+    .benefit-item {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 40px;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      transition: var(--transition);
+    }
+
+    .benefit-item:hover {
+      background: rgba(255,255,255,0.06);
+      transform: translateX(5px);
+    }
+
+    .benefit-item i {
+      font-size: 28px;
+      color: var(--primary);
+      width: 40px;
+    }
+
+    .benefit-item span {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* ===== FAQ ===== */
+    .faq-container {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: rgba(18, 18, 34, 0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 32px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .faq-item:hover {
+      transform: translateX(4px);
+      background: rgba(28, 28, 48, 0.8);
+    }
+
+    .faq-question {
+      padding: 26px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 18px;
+      cursor: pointer;
+      color: white;
+    }
+
+    .faq-icon {
+      transition: transform 0.4s ease;
+      color: var(--primary);
+      font-size: 18px;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      padding: 0 32px;
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.7;
+    }
+
+    .faq-item.active .faq-answer {
+      padding: 0 32px 28px;
+      max-height: 400px;
+    }
+
+    /* ===== FORMULÁRIO FUNCIONAL COM WHATSAPP ===== */
+    .form-container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: rgba(14, 14, 28, 0.75);
+      backdrop-filter: blur(40px);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 56px;
+      padding: 56px;
+    }
+
+    .form-group {
+      margin-bottom: 26px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 12px;
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 15px;
+      letter-spacing: 0.8px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 18px 24px;
+      background: rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 60px;
+      color: white;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: rgba(20,20,40,0.7);
+    }
+
+    textarea.form-control {
+      border-radius: 32px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      color: white;
+      padding: 12px 20px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 60px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .checkbox-label input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: rgba(6, 6, 14, 0.95);
+      backdrop-filter: blur(30px);
+      border-top: 1px solid rgba(255,255,255,0.04);
+      padding: 70px 0 40px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 0.9fr;
+      gap: 50px;
+      margin-bottom: 60px;
+    }
+
+    .footer-logo {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 22px;
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .footer-description {
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      margin-bottom: 28px;
+      font-size: 15px;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 22px;
+    }
+
+    .social-links a {
+      color: white;
+      font-size: 26px;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      transform: scale(1.1);
+      color: var(--primary);
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 14px;
+    }
+
+    .footer-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.3s ease;
+      font-size: 15px;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+      transform: translateX(5px);
+    }
+
+    .dev-credits {
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(20px);
+      border-radius: 60px;
+      padding: 36px;
+      margin: 40px auto 0;
+      max-width: 550px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 50px;
+      color: rgba(255,255,255,0.65);
+      font-size: 14px;
+    }
+
+    /* ===== BACK TO TOP ===== */
+    .back-to-top {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      width: 56px;
+      height: 56px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50%;
+      color: var(--primary);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      z-index: 1001;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-to-top:hover {
+      background: rgba(255,255,255,0.15);
+      transform: scale(1.1);
+    }
+
+    /* ===== NOTIFICATION ===== */
+    .notification {
+      position: fixed;
+      top: 110px;
+      right: 40px;
+      background: rgba(18, 18, 30, 0.95);
+      backdrop-filter: blur(30px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 60px;
+      padding: 18px 28px;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transform: translateX(120%);
+      transition: transform 0.4s ease;
+      z-index: 2000;
+    }
+
+    .notification.show {
+      transform: translateX(0);
+    }
+
+    /* ===== RESPONSIVIDADE ===== */
+    @media (max-width: 1100px) {
+      .hero-title { font-size: 80px; }
+      .section-title { font-size: 46px; }
+      .stats-grid, .cards-grid, .modes-grid, .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-title { font-size: 68px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+      .nav-links { display: none; }
+      .benefits-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 0 24px; }
+      .hero-title { font-size: 52px; }
+      .hero-subtitle { font-size: 18px; padding: 20px; }
+      .section-title { font-size: 40px; }
+      .section { padding: 80px 0; }
+      .stats-grid, .cards-grid, .modes-grid, .testimonials-grid { grid-template-columns: 1fr; }
+      .form-container { padding: 36px 24px; }
+      .form-row { grid-template-columns: 1fr; gap: 20px; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .btn { width: 100%; max-width: 300px; }
+      .badge { width: 100%; justify-content: center; }
+      .foundation-timer { padding: 16px 24px; gap: 16px; }
+      .timer-number { font-size: 28px; }
+      .notification { right: 20px; left: 20px; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: 44px; }
+      .section-title { font-size: 36px; }
+      .stat-number { font-size: 44px; }
+      .founder-avatar { width: 130px; height: 130px; font-size: 52px; }
+      .founder-name { font-size: 26px; }
+    }
+
+    .text-center { text-align: center; }
+    .mt-4 { margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <!-- FUNDO ESTÁVEL -->
+  <div class="rotating-texts-container">
+    <div class="rotating-text">ZK E-SPORTS</div>
+    <div class="rotating-text">ZK E-SPORTS</div>
+    <div class="rotating-text">ZK E-SPORTS</div>
+    <div class="rotating-text">ZK E-SPORTS</div>
+    <div class="rotating-text">ZK E-SPORTS</div>
+    <div class="rotating-text">ZK E-SPORTS</div>
+    <div class="rotating-text">ZK E-SPORTS</div>
+    <div class="rotating-text">ZK E-SPORTS</div>
+    <div class="rotating-text">ZK E-SPORTS</div>
+    <div class="rotating-text">ZK E-SPORTS</div>
+  </div>
+  
+  <div class="particles-container" id="particlesContainer"></div>
+  <div class="connecting-lines" id="connectingLines"></div>
+  <div class="light-waves">
+    <div class="wave"></div>
+    <div class="wave"></div>
+  </div>
+
+  <!-- WHATSAPP FLOATING BUTTON -->
+  <a href="https://chat.whatsapp.com/JdR8SXdcDyz4FkS4VsbjvS" target="_blank" class="whatsapp-float" title="Grupo de Recrutamento ZK E-SPORTS">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- NAVBAR SUPERIOR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="logo">
+        <i class="fas fa-bolt"></i>
+        <span>ZK E-SPORTS</span>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#sobre" class="nav-link">Sobre</a>
+          <a href="#fundador" class="nav-link">Fundador</a>
+          <a href="#modalidades" class="nav-link">Modalidades</a>
+          <a href="#faq" class="nav-link">FAQ</a>
+          <a href="#contato" class="nav-link">Recrutamento</a>
+        </div>
+        <div class="menu-toggle" id="menuToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MENU LATERAL FLUTUANTE -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="#hero" class="sidebar-logo">
+        <i class="fas fa-bolt"></i>
+        <span>ZK E-SPORTS</span>
+      </a>
+    </div>
+
+    <div class="sidebar-search">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Buscar...">
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#hero" class="sidebar-item active">
+        <i class="fas fa-home"></i>
+        <span>Início</span>
+      </a>
+      <a href="#sobre" class="sidebar-item">
+        <i class="fas fa-scroll"></i>
+        <span>Sobre</span>
+      </a>
+      <a href="#fundador" class="sidebar-item">
+        <i class="fas fa-crown"></i>
+        <span>Fundador</span>
+      </a>
+      <a href="#modalidades" class="sidebar-item">
+        <i class="fas fa-gamepad"></i>
+        <span>Modalidades</span>
+      </a>
+      <a href="#faq" class="sidebar-item">
+        <i class="fas fa-question-circle"></i>
+        <span>FAQ</span>
+      </a>
+      <a href="#contato" class="sidebar-item">
+        <i class="fas fa-envelope"></i>
+        <span>Recrutamento</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="#" class="sidebar-footer-item">
+        <i class="fas fa-cog"></i>
+        <span>Configurações</span>
+      </a>
+      <a href="#" class="sidebar-footer-item">
+        <i class="fas fa-user"></i>
+        <span>Perfil</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- OVERLAY -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- LOADING -->
+  <div class="loading" id="loading" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#03030A; display:flex; align-items:center; justify-content:center; flex-direction:column; z-index:3000; transition:opacity 0.6s;">
+    <div style="width:70px; height:70px; border:3px solid rgba(255,255,255,0.1); border-top-color:#00FF88; border-radius:50%; animation:spin 1.2s infinite linear; margin-bottom:30px;"></div>
+    <div style="color:#00FF88; font-weight:800; letter-spacing:5px; font-size:20px;">ZK E-SPORTS</div>
+    <div style="color:rgba(255,255,255,0.7); margin-top:14px;">23 Membros • Fundada em 24.01.2026</div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="main-content">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-content">
+          <!-- TIMER DE FUNDAÇÃO -->
+          <div class="foundation-timer reveal" id="foundationTimer">
+            <div class="timer-item">
+              <span class="timer-number" id="timerDays">0</span>
+              <span class="timer-label">Dias</span>
+            </div>
+            <span class="timer-separator">:</span>
+            <div class="timer-item">
+              <span class="timer-number" id="timerHours">0</span>
+              <span class="timer-label">Horas</span>
+            </div>
+            <span class="timer-separator">:</span>
+            <div class="timer-item">
+              <span class="timer-number" id="timerMinutes">0</span>
+              <span class="timer-label">Minutos</span>
+            </div>
+            <span class="timer-separator">:</span>
+            <div class="timer-item">
+              <span class="timer-number" id="timerSeconds">0</span>
+              <span class="timer-label">Segundos</span>
+            </div>
+          </div>
+
+          <h1 class="hero-title reveal-scale">ZK E-SPORTS</h1>
+          <p class="hero-subtitle reveal">
+            <i class="fas fa-bolt" style="margin-right: 10px; color: #00FF88;"></i>
+            Guilda competitiva de Free Fire • Fundada em 24.01.2026<br>
+            23 Membros Ativos • Liderança: Pedro/Revoada
+          </p>
+
+          <!-- PREVIEW DAS MODALIDADES -->
+          <div class="modalidades-preview reveal">
+            <span class="preview-item"><i class="fas fa-trophy"></i> Competitivo</span>
+            <span class="preview-item"><i class="fas fa-shield-alt"></i> GvG</span>
+            <span class="preview-item"><i class="fas fa-bolt"></i> Xtreino</span>
+            <span class="preview-item"><i class="fas fa-users"></i> 4v4</span>
+            <span class="preview-item"><i class="fas fa-chart-line"></i> Ranqueada</span>
+            <span class="preview-item"><i class="fas fa-crosshairs"></i> CS</span>
+          </div>
+
+          <div class="hero-badges reveal">
+            <span class="badge"><i class="fas fa-users" style="color:#00FF88;"></i> 23 Membros</span>
+            <span class="badge"><i class="fas fa-calendar" style="color:#00FF88;"></i> Fundação: 24.01.2026</span>
+            <span class="badge"><i class="fas fa-crown" style="color:#00FF88;"></i> Fundador: Pedro</span>
+            <span class="badge"><i class="fas fa-whatsapp" style="color:#00FF88;"></i> Recrutamento Aberto</span>
+          </div>
+
+          <div class="hero-buttons reveal">
+            <button class="btn btn-primary" id="joinBtn">
+              <i class="fas fa-gamepad"></i> Quero Entrar
+            </button>
+            <a href="https://chat.whatsapp.com/JdR8SXdcDyz4FkS4VsbjvS" target="_blank" class="btn btn-secondary">
+              <i class="fab fa-whatsapp"></i> Grupo WhatsApp
+            </a>
+          </div>
+
+          <!-- REDES SOCIAIS DA GUILDA -->
+          <div class="guild-social reveal">
+            <a href="https://www.instagram.com/guilda_zkff?igsh=MTRvbDV2dW93b2c5bA==" target="_blank" title="Instagram ZK E-SPORTS"><i class="fab fa-instagram"></i></a>
+            <a href="https://chat.whatsapp.com/JdR8SXdcDyz4FkS4VsbjvS" target="_blank" title="Grupo WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" target="_blank" title="Discord"><i class="fab fa-discord"></i></a>
+          </div>
+
+          <!-- STATS -->
+          <div class="stats-grid">
+            <div class="stat-card reveal-scale">
+              <div class="stat-number">23</div>
+              <div class="stat-label">Membros Ativos</div>
+              <div style="color:rgba(255,255,255,0.7); margin-top:8px; font-size:14px;">Crescendo</div>
+            </div>
+            <div class="stat-card reveal-scale">
+              <div class="stat-number">6</div>
+              <div class="stat-label">Modalidades</div>
+              <div style="color:rgba(255,255,255,0.7); margin-top:8px; font-size:14px;">Competitivas</div>
+            </div>
+            <div class="stat-card reveal-scale">
+              <div class="stat-number">24.01</div>
+              <div class="stat-label">Fundação</div>
+              <div style="color:rgba(255,255,255,0.7); margin-top:8px; font-size:14px;">2026</div>
+            </div>
+            <div class="stat-card reveal-scale">
+              <div class="stat-number">1</div>
+              <div class="stat-label">Fundador</div>
+              <div style="color:rgba(255,255,255,0.7); margin-top:8px; font-size:14px;">Pedro/Revoada</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title reveal">MANIFESTO ZK</h2>
+          <p class="section-subtitle reveal">23 guerreiros, uma só missão</p>
+        </div>
+
+        <div class="cards-grid">
+          <div class="card reveal-left">
+            <div class="card-icon"><i class="fas fa-users"></i></div>
+            <h3 class="card-title">23 MEMBROS</h3>
+            <p class="card-text">Somos 23 jogadores unidos pelo mesmo objetivo: evoluir, competir e conquistar. Cada membro é peça fundamental na construção dessa família competitiva.</p>
+          </div>
+          <div class="card reveal-up">
+            <div class="card-icon"><i class="fas fa-calendar"></i></div>
+            <h3 class="card-title">FUNDAÇÃO</h3>
+            <p class="card-text">Fundada em 24 de janeiro de 2026, a ZK E-SPORTS nasceu com a missão de formar um time competitivo de alto nível, baseado em respeito e dedicação.</p>
+          </div>
+          <div class="card reveal-right">
+            <div class="card-icon"><i class="fas fa-crown"></i></div>
+            <h3 class="card-title">LIDERANÇA</h3>
+            <p class="card-text">Sob o comando de Pedro/Revoada, a guilda cresce com planejamento, treinos estruturados e oportunidades para todos os níveis.</p>
+          </div>
+        </div>
+
+        <!-- BENEFÍCIOS -->
+        <div style="margin-top: 60px;">
+          <h3 style="font-size: 32px; text-align: center; margin-bottom: 30px;" class="reveal">Por que fazer parte da ZK E-SPORTS?</h3>
+          <div class="benefits-grid">
+            <div class="benefit-item reveal-left">
+              <i class="fas fa-trophy"></i>
+              <span>Treinos competitivos</span>
+            </div>
+            <div class="benefit-item reveal-right">
+              <i class="fas fa-users"></i>
+              <span>Comunidade de 23 membros</span>
+            </div>
+            <div class="benefit-item reveal-left">
+              <i class="fas fa-microphone"></i>
+              <span>Acompanhamento direto</span>
+            </div>
+            <div class="benefit-item reveal-right">
+              <i class="fas fa-calendar"></i>
+              <span>Eventos semanais</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNDADOR (Pedro/Revoada) -->
+    <section class="section" id="fundador">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title reveal">FUNDADOR</h2>
+          <p class="section-subtitle reveal">A liderança por trás dos 23 membros</p>
+        </div>
+
+        <div class="founder-single">
+          <div class="founder-card reveal-scale">
+            <div class="founder-avatar">
+              <i class="fas fa-crown"></i>
+            </div>
+            <h3 class="founder-name">Pedro/Revoada</h3>
+            <div class="founder-role">Fundador • ADM • Recrutador</div>
+            <p class="founder-desc">
+              Responsável por toda a estrutura da ZK E-SPORTS. Liderança, recrutamento e administração de 23 membros. Estou aqui para construir um time forte e competitivo com você!
+            </p>
+            <div class="contact-phone">
+              <i class="fas fa-phone-alt" style="margin-right: 10px;"></i> +55 35 9936-7835
+            </div>
+            <div class="founder-contact">
+              <a href="https://www.instagram.com/dmr_ph_308?igsh=NWt6N21vZnA2ODM4" target="_blank" title="Instagram Pedro">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="https://wa.me/553599367835" target="_blank" title="WhatsApp Pedro">
+                <i class="fab fa-whatsapp"></i>
+              </a>
+              <a href="#" target="_blank" title="Discord">
+                <i class="fab fa-discord"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODALIDADES -->
+    <section class="section" id="modalidades">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title reveal">MODALIDADES</h2>
+          <p class="section-subtitle reveal">6 frentes competitivas • Escolha sua arena</p>
+        </div>
+
+        <div class="modes-grid">
+          <div class="mode-card reveal-scale">
+            <div class="mode-icon"><i class="fas fa-trophy"></i></div>
+            <h4>Competitivo</h4>
+            <p>Time principal para campeonatos oficiais. Treinos intensivos e preparação para o cenário profissional.</p>
+          </div>
+          <div class="mode-card reveal-scale">
+            <div class="mode-icon"><i class="fas fa-shield-alt"></i></div>
+            <h4>Guerra de Guilda</h4>
+            <p>Especialistas em GvG. Organização tática, comunicação precisa e domínio do formato.</p>
+          </div>
+          <div class="mode-card reveal-scale">
+            <div class="mode-icon"><i class="fas fa-bolt"></i></div>
+            <h4>Xtreino</h4>
+            <p>Treinamento avançado de mecânica, mira, posicionamento e tomada de decisão.</p>
+          </div>
+          <div class="mode-card reveal-scale">
+            <div class="mode-icon"><i class="fas fa-users"></i></div>
+            <h4>4v4</h4>
+            <p>Modalidade clássica. Buscamos times completos e jogadores versáteis.</p>
+          </div>
+          <div class="mode-card reveal-scale">
+            <div class="mode-icon"><i class="fas fa-chart-line"></i></div>
+            <h4>Ranqueada</h4>
+            <p>Subida de rank estruturada em equipe. Foco em consistência e evolução coletiva.</p>
+          </div>
+          <div class="mode-card reveal-scale">
+            <div class="mode-icon"><i class="fas fa-crosshairs"></i></div>
+            <h4>CS Ranqueada</h4>
+            <p>Competitivo ranqueado. Para jogadores que buscam desafios máximos.</p>
+          </div>
+        </div>
+        
+        <div class="text-center mt-4 reveal">
+          <span class="info-banner">
+            <i class="fas fa-info-circle" style="color:#00FF88;"></i> Todas as modalidades têm vagas abertas
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="section" style="padding-top: 0;">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title reveal">MEMBROS DA ZK</h2>
+          <p class="section-subtitle reveal">O que dizem sobre a guilda</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card reveal-left">
+            <div class="testimonial-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <h4 class="testimonial-name">Shadow</h4>
+            <div class="testimonial-role">Membro #12</div>
+            <p class="testimonial-text">
+              <i class="fas fa-quote-left"></i> Melhor decisão foi entrar na ZK. Ambiente competitivo mas acolhedor, evoluí muito desde que cheguei.
+            </p>
+          </div>
+          <div class="testimonial-card reveal-up">
+            <div class="testimonial-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <h4 class="testimonial-name">Killua</h4>
+            <div class="testimonial-role">Membro #07</div>
+            <p class="testimonial-text">
+              <i class="fas fa-quote-left"></i> Pedro é um líder incrível. A guilda tem futuro brilhante e já somos 23 fortes!
+            </p>
+          </div>
+          <div class="testimonial-card reveal-right">
+            <div class="testimonial-avatar">
+              <i class="fas fa-user"></i>
+            </div>
+            <h4 class="testimonial-name">Raven</h4>
+            <div class="testimonial-role">Membro #03</div>
+            <p class="testimonial-text">
+              <i class="fas fa-quote-left"></i> Entrei quando éramos 5, hoje somos 23. Crescimento organizado e muito treino.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title reveal">DÚVIDAS FREQUENTES</h2>
+          <p class="section-subtitle reveal">Tudo sobre a ZK E-SPORTS</p>
+        </div>
+
+        <div class="faq-container">
+          <div class="faq-item reveal-left">
+            <div class="faq-question">
+              Como entrar na ZK E-SPORTS?
+              <i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              Preencha o formulário de recrutamento abaixo ou entre em contato direto com Pedro/Revoada pelo WhatsApp: +55 35 9936-7835. Ele mesmo analisará sua inscrição e responderá em até 24h.
+            </div>
+          </div>
+          <div class="faq-item reveal-right">
+            <div class="faq-question">
+              Preciso ter um rank alto?
+              <i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              Não. Valorizamos mais o comprometimento e a vontade de evoluir do que o rank atual. Oferecemos treinamento para todos os níveis.
+            </div>
+          </div>
+          <div class="faq-item reveal-left">
+            <div class="faq-question">
+              Quantos membros a guilda tem?
+              <i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              Atualmente temos 23 membros ativos e estamos em crescimento. Fundada em 24 de janeiro de 2026, a ZK já é uma das guildas que mais cresce.
+            </div>
+          </div>
+          <div class="faq-item reveal-right">
+            <div class="faq-question">
+              Tem custo para entrar?
+              <i class="fas fa-chevron-down faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              Não, a ZK E-SPORTS é completamente gratuita. Nosso foco é formar um time competitivo e unido, sem barreiras financeiras.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULÁRIO FUNCIONAL COM WHATSAPP -->
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title reveal">JUNTE-SE AOS 23</h2>
+          <p class="section-subtitle reveal">Candidate-se para fazer parte do time</p>
+        </div>
+
+        <div class="form-container reveal-scale">
+          <form action="https://formsubmit.co/ysync443@gmail.com" method="POST">
+            <!-- Campos de configuração do FormSubmit -->
+            <input type="hidden" name="_subject" value="Nova candidatura ZK E-SPORTS!">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://seusite.com/obrigado.html">
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Nickname Free Fire</label>
+                <input type="text" name="Nickname" class="form-control" placeholder="Seu nick no jogo" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">ID Free Fire</label>
+                <input type="text" name="ID" class="form-control" placeholder="1234567890" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Discord</label>
+                <input type="text" name="Discord" class="form-control" placeholder="usuario#0000" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">WhatsApp</label>
+                <input type="text" name="WhatsApp" class="form-control" placeholder="(11) 99999-9999" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Modalidade de Interesse</label>
+                <select name="Modalidade" class="form-control" required>
+                  <option value="">Selecione</option>
+                  <option>Competitivo</option>
+                  <option>Guerra de Guilda</option>
+                  <option>Xtreino</option>
+                  <option>4v4</option>
+                  <option>Ranqueada</option>
+                  <option>CS Ranqueada</option>
+                  <option>Múltiplas modalidades</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Por que você quer entrar na ZK E-SPORTS?</label>
+              <textarea name="Mensagem" class="form-control" rows="4" placeholder="Conte sua história, sua experiência no Free Fire e o que você pode trazer para a guilda..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" required>
+                <span>Li e concordo com o código de conduta da guilda</span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:20px; font-size:18px; margin-top:10px;">
+              <i class="fas fa-paper-plane"></i> ENVIAR CANDIDATURA
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-logo">ZK E-SPORTS</div>
+            <p class="footer-description">
+              Guilda competitiva de Free Fire • 23 membros ativos<br>
+              Fundada em 24.01.2026 • Fundador: Pedro/Revoada
+            </p>
+            <div class="social-links">
+              <a href="https://www.instagram.com/guilda_zkff?igsh=MTRvbDV2dW93b2c5bA==" target="_blank"><i class="fab fa-instagram"></i></a>
+              <a href="https://chat.whatsapp.com/JdR8SXdcDyz4FkS4VsbjvS" target="_blank"><i class="fab fa-whatsapp"></i></a>
+              <a href="#" target="_blank"><i class="fab fa-discord"></i></a>
+            </div>
+          </div>
+
+          <div>
+            <h3 style="font-size:20px; margin-bottom:26px; font-weight:700;">Navegação</h3>
+            <ul class="footer-links">
+              <li><a href="#hero"><i class="fas fa-chevron-right"></i> Início</a></li>
+              <li><a href="#sobre"><i class="fas fa-chevron-right"></i> Sobre</a></li>
+              <li><a href="#fundador"><i class="fas fa-chevron-right"></i> Fundador</a></li>
+              <li><a href="#modalidades"><i class="fas fa-chevron-right"></i> Modalidades</a></li>
+              <li><a href="#faq"><i class="fas fa-chevron-right"></i> FAQ</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 style="font-size:20px; margin-bottom:26px; font-weight:700;">Contato</h3>
+            <ul class="footer-links">
+              <li><a href="https://wa.me/553599367835" target="_blank"><i class="fas fa-chevron-right"></i> WhatsApp Pedro</a></li>
+              <li><a href="https://www.instagram.com/dmr_ph_308?igsh=NWt6N21vZnA2ODM4" target="_blank"><i class="fas fa-chevron-right"></i> Instagram Pedro</a></li>
+              <li><a href="https://chat.whatsapp.com/JdR8SXdcDyz4FkS4VsbjvS" target="_blank"><i class="fas fa-chevron-right"></i> Grupo Recrutamento</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CRÉDITOS -->
+        <div class="dev-credits reveal-scale">
+          <p style="font-size:15px; margin-bottom:10px; color:rgba(255,255,255,0.7);">Desenvolvido com excelência por</p>
+          <h4 style="color:#00FF88; font-size:30px; margin-bottom:12px; font-weight:800;">yAshinDev</h4>
+          <p style="color:rgba(255,255,255,0.7); margin-bottom:20px;">Desenvolvimento Web • UI/UX Design • Soluções Gamers</p>
+          <div style="display:flex; gap:24px; justify-content:center;">
+            <a href="https://instagram.com/yashindev_" target="_blank" style="color:#00FF88; font-size:26px;"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/5592985578194" target="_blank" style="color:#00FF88; font-size:26px;"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>© 2026 ZK E-SPORTS. Todos os direitos reservados.</p>
+          <p style="margin-top:16px; color:#00FF88; font-weight:700; letter-spacing:4px;">#ZKEsports</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop">
+      <i class="fas fa-arrow-up"></i>
+    </button>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Elementos
+      const loading = document.getElementById('loading');
+      const navbar = document.getElementById('navbar');
+      const backToTop = document.getElementById('backToTop');
+      const menuToggle = document.getElementById('menuToggle');
+      const sidebar = document.getElementById('sidebar');
+      const sidebarOverlay = document.getElementById('sidebarOverlay');
+      const sidebarItems = document.querySelectorAll('.sidebar-item');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const joinBtn = document.getElementById('joinBtn');
+      const faqItems = document.querySelectorAll('.faq-item');
+      const particlesContainer = document.getElementById('particlesContainer');
+      const connectingLines = document.getElementById('connectingLines');
+      const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-up');
+
+      // Timer de fundação (24/01/2026)
+      function updateFoundationTimer() {
+        const foundationDate = new Date(2026, 0, 24, 0, 0, 0);
+        const now = new Date();
+        const diff = now - foundationDate;
+
+        if (diff > 0) {
+          const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+          document.getElementById('timerDays').textContent = days;
+          document.getElementById('timerHours').textContent = hours;
+          document.getElementById('timerMinutes').textContent = minutes;
+          document.getElementById('timerSeconds').textContent = seconds;
+        }
+      }
+
+      updateFoundationTimer();
+      setInterval(updateFoundationTimer, 1000);
+
+      // Criar partículas
+      for (let i = 0; i < 40; i++) {
+        const p = document.createElement('div');
+        p.classList.add('particle');
+        const size = Math.random() * 4 + 1;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.top = `${Math.random() * 100}%`;
+        p.style.opacity = Math.random() * 0.1 + 0.05;
+        p.style.animationDelay = `${Math.random() * 40}s`;
+        p.style.animationDuration = `${Math.random() * 40 + 60}s`;
+        particlesContainer.appendChild(p);
+      }
+
+      // Criar linhas
+      for (let i = 0; i < 10; i++) {
+        const line = document.createElement('div');
+        line.classList.add('line');
+        line.style.top = `${Math.random() * 100}%`;
+        line.style.width = `${Math.random() * 300 + 150}px`;
+        line.style.animationDelay = `${Math.random() * 30}s`;
+        line.style.animationDuration = `${Math.random() * 30 + 50}s`;
+        connectingLines.appendChild(line);
+      }
+
+      // Loading
+      setTimeout(() => {
+        loading.style.opacity = '0';
+        setTimeout(() => {
+          loading.style.display = 'none';
+        }, 600);
+      }, 1800);
+
+      // Scroll reveal
+      function checkReveal() {
+        const triggerBottom = window.innerHeight * 0.85;
+        reveals.forEach(el => {
+          const top = el.getBoundingClientRect().top;
+          if (top < triggerBottom) el.classList.add('active');
+        });
+      }
+      window.addEventListener('scroll', checkReveal);
+      setTimeout(checkReveal, 300);
+
+      // Navbar scroll
+      window.addEventListener('scroll', function() {
+        navbar.classList.toggle('scrolled', window.scrollY > 100);
+        backToTop.classList.toggle('visible', window.scrollY > 500);
+      });
+
+      // Back to top
+      backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // Menu toggle
+      menuToggle.addEventListener('click', function() {
+        sidebar.classList.toggle('open');
+        sidebarOverlay.classList.toggle('active');
+      });
+
+      // Fechar menu ao clicar no overlay
+      sidebarOverlay.addEventListener('click', function() {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('active');
+      });
+
+      // Fechar menu ao clicar em um item
+      sidebarItems.forEach(item => {
+        item.addEventListener('click', function() {
+          sidebar.classList.remove('open');
+          sidebarOverlay.classList.remove('active');
+        });
+      });
+
+      // Active state
+      const sections = document.querySelectorAll('section[id]');
+      window.addEventListener('scroll', function() {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop - 150;
+          if (scrollY >= sectionTop && scrollY < sectionTop + section.clientHeight) {
+            current = section.getAttribute('id');
+          }
+        });
+
+        sidebarItems.forEach(item => {
+          item.classList.remove('active');
+          if (item.getAttribute('href') === `#${current}`) {
+            item.classList.add('active');
+          }
+        });
+
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+          }
+        });
+      });
+
+      // FAQ
+      faqItems.forEach(item => {
+        item.querySelector('.faq-question').addEventListener('click', () => {
+          faqItems.forEach(i => { if (i !== item) i.classList.remove('active'); });
+          item.classList.toggle('active');
+        });
+      });
+
+      // Join button
+      joinBtn.addEventListener('click', () => {
+        document.getElementById('contato').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      // Smooth scroll
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      sidebarItems.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Trigger scroll
+      setTimeout(() => window.dispatchEvent(new Event('scroll')), 300);
+    });
+  </script>
+</body>
+</html>
